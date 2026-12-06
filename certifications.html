@@ -1,69 +1,821 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Google Skills Badge Link Preview</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rahul Kiran Gunti — Certifications & Learning</title>
+<meta name="description" content="Rahul Kiran Gunti — certifications, university courses, professional learning and continuing AI education.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;1,8..60,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f6f2e9;--ink:#262626;--muted:#77736d;--line:#d8d3c9;--blue:#4285f4;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}
-main{width:min(1440px,calc(100% - 48px));margin:0 auto;padding:54px 0 72px}
-.eyebrow{font:11px/1.4 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:#8a8175}
-h1{font:clamp(30px,4vw,48px)/1.08 Georgia,serif;font-weight:400;margin:12px 0}
-.intro{max-width:760px;color:#625e58;line-height:1.65;margin:0 0 28px}
-.notice{border:1px solid var(--line);background:#fff9;padding:14px 16px;border-radius:10px;color:#625e58;font-size:13px;line-height:1.55;margin:24px 0 30px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 24px}
-.card{min-width:0}.slot-head{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px;color:#827b71;font:11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
-.badge-frame{height:300px;background:#fff;border:1px solid #c7cdd2;border-radius:11px;box-shadow:0 1px 2px #0000000d;overflow:hidden;position:relative}
-.badge-frame iframe{display:block;width:100%;height:100%;border:0;background:#fff}
-.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px;color:#777;pointer-events:none}
-.wordmark{font-size:25px;letter-spacing:-1.4px;color:#666;margin-bottom:42px}.wordmark b{font-weight:500}.wordmark .g1{color:#4285f4}.wordmark .g2{color:#ea4335}.wordmark .g3{color:#fbbc05}.wordmark .g4{color:#34a853}
-.empty strong{font-size:19px;font-weight:400;line-height:1.35;max-width:300px}.check{margin-top:32px;background:var(--blue);color:white;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:23px}
-input{width:100%;margin-top:12px;padding:11px 12px;border:1px solid #d5d0c7;border-radius:7px;background:#fff;color:#333;font:12px ui-monospace,monospace}
-.actions{display:flex;gap:9px;margin-top:9px;flex-wrap:wrap}button,.open{border:1px solid #b9b2a7;background:transparent;color:#45413c;border-radius:999px;padding:9px 14px;font-size:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}button.primary{background:#292929;color:white;border-color:#292929}button:hover,.open:hover{border-color:#555}
-.status{min-height:18px;margin:8px 2px 0;color:#8a8175;font-size:11px;line-height:1.4}
-.footer{margin-top:36px;color:#827b71;font-size:12px;line-height:1.6}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.badge-frame{height:280px}}
-@media(max-width:600px){main{width:min(100% - 28px,440px);padding-top:32px}.grid{grid-template-columns:1fr;gap:26px}.badge-frame{height:300px}}
+:root{
+  --bg:#FAF6EE;--bg2:#F2EBDD;--ink:#221F1B;--soft:#58524A;
+  --taupe:#857C6E;--rule:#DCD3C1;--terra:#B14F2A;--sage:#5C6B4F;
+  --blue:#3C6E91;--violet:#765B88;--gold:#A57A28;--max:1450px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:auto;padding:0 34px}
+.mono{font-family:"IBM Plex Mono",monospace}
+::selection{background:var(--terra);color:#fff}
+
+/* FINAL SHARED EDITORIAL NAV — portfolio-wide navigation */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(250,246,238,.94);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--rule);
+}
+.nav{
+  min-height:72px;height:72px;width:min(1180px,90vw);margin:0 auto;
+  padding:0!important;
+  display:flex;align-items:center;justify-content:space-between;gap:28px;
+}
+.brand{
+  font:600 15px "IBM Plex Mono",monospace;
+  letter-spacing:.03em;text-decoration:none;white-space:nowrap;
+}
+.brand .accent{color:var(--terra)}
+.brand small{font-size:9px;color:var(--taupe);font-weight:400;margin-left:8px;letter-spacing:0}
+nav ul{
+  display:flex;gap:18px;list-style:none;padding:0;margin:0;
+  align-items:center;justify-content:flex-end;
+}
+nav a{
+  font:11px "IBM Plex Mono",monospace;text-decoration:none;
+  color:var(--soft);border-bottom:1px solid transparent;
+  transition:.18s;white-space:nowrap;
+}
+nav a:hover,nav a.active{color:var(--terra);border-color:var(--terra)}
+.nav-github{
+  padding:7px 10px;
+  border:1px solid var(--rule)!important;
+  border-bottom-color:var(--rule)!important;
+}
+@media(max-width:1050px){
+  .nav{gap:18px}
+  nav ul{gap:13px}
+  nav a{font-size:10px}
+}
+@media(max-width:820px){
+  .nav{
+    min-height:68px;height:auto;align-items:flex-start;
+    gap:12px;flex-wrap:wrap;padding:12px 0!important;
+  }
+  .brand{flex:0 0 auto}
+  nav ul{
+    flex:1 1 100%;width:100%;
+    gap:10px 14px;flex-wrap:wrap;
+    justify-content:flex-start;padding-top:2px;
+  }
+  nav a{font-size:10px}
+}
+@media(max-width:520px){
+  .nav{width:min(1180px,92vw)}
+  nav ul{
+    gap:9px 12px;overflow-x:auto;flex-wrap:nowrap;
+    padding-bottom:3px;scrollbar-width:none;
+  }
+  nav ul::-webkit-scrollbar{display:none}
+  nav li{flex:0 0 auto}
+}
+
+/* HERO */
+.hero{position:relative;min-height:760px;overflow:hidden;border-bottom:1px solid var(--rule)}
+#certCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:auto}
+.hero-grid{position:absolute;inset:0;z-index:1;background:
+ linear-gradient(90deg,rgba(250,246,238,.97) 0%,rgba(250,246,238,.84) 34%,rgba(250,246,238,.25) 63%,rgba(250,246,238,.05) 100%),
+ linear-gradient(0deg,rgba(250,246,238,.20),transparent 45%);pointer-events:none}
+.hero-content{position:relative;z-index:2;min-height:760px;display:flex;align-items:center}
+.hero-copy{max-width:760px;padding:70px 0 80px}
+.eyebrow,.kicker{font:11px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe)}
+.eyebrow{margin-bottom:20px}
+.hero h1{font:500 clamp(64px,8vw,126px)/.91 "Source Serif 4",serif;letter-spacing:-.055em;margin:0 0 30px}
+.hero h1 em{font-style:italic;color:var(--terra)}
+.hero-lede{max-width:680px;font-size:19px;line-height:1.65;color:var(--soft);margin:0}
+.hero-meta{display:flex;gap:0;margin-top:42px;border-top:1px solid var(--rule);max-width:720px}
+.metric{padding:18px 28px 0 0;margin-right:28px;border-right:1px solid var(--rule)}
+.metric:last-child{border-right:0}
+.metric strong{display:block;font:500 28px/1 "Source Serif 4",serif}
+.metric span{display:block;margin-top:7px;font:9px "IBM Plex Mono",monospace;letter-spacing:.08em;color:var(--taupe);text-transform:uppercase}
+.hero-note{position:absolute;right:34px;bottom:28px;z-index:3;font:10px "IBM Plex Mono",monospace;color:var(--taupe);letter-spacing:.08em}
+
+/* FILTER BAR */
+.filterbar{position:sticky;top:72px;z-index:50;background:rgba(250,246,238,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.filter-inner{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filter{appearance:none;background:transparent;border:1px solid transparent;padding:8px 11px;color:var(--soft);font:10px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.filter:hover,.filter.active{border-color:var(--terra);color:var(--terra)}
+.count{font:10px "IBM Plex Mono",monospace;color:var(--taupe)}
+
+body.js-reveal .section,
+body.js-reveal .credential,
+body.js-reveal .step,
+body.js-reveal .note{
+  opacity:0;transform:translateY(16px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+body.js-reveal .section.section-visible,
+body.js-reveal .credential.card-visible,
+body.js-reveal .step.card-visible,
+body.js-reveal .note.card-visible{
+  opacity:1;transform:none;
+}
+body.js-reveal .credential:nth-child(2),
+body.js-reveal .step:nth-child(2){transition-delay:.06s}
+body.js-reveal .credential:nth-child(3),
+body.js-reveal .step:nth-child(3){transition-delay:.12s}
+body.js-reveal .credential:nth-child(4),
+body.js-reveal .step:nth-child(4){transition-delay:.18s}
+body.js-reveal .credential:nth-child(5){transition-delay:.24s}
+body.js-reveal .credential:nth-child(6){transition-delay:.30s}
+
+/* SECTION */
+.section{padding:90px 0}
+.section-head{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:end;margin-bottom:46px}
+.section-head h2{font:500 clamp(40px,5vw,72px)/.98 "Source Serif 4",serif;letter-spacing:-.04em;margin:10px 0 0}
+.section-head p{max-width:520px;color:var(--soft);margin:0;font-size:15px}
+
+/* CREDENTIAL CARDS */
+.credential-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.credential{position:relative;min-height:350px;background:var(--bg);padding:28px;display:flex;flex-direction:column;overflow:hidden;transition:transform .28s ease,background .28s ease}
+.credential:hover{transform:translateY(-5px);background:#FBF8F1}
+.credential.hidden{display:none}
+.credential.featured{grid-column:span 2;min-height:390px;background:linear-gradient(135deg,#F6EFE3,#FAF6EE)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px}
+.logo{width:88px;height:58px;display:grid;place-items:center;color:var(--ink)}
+.logo svg{max-width:100%;max-height:52px}
+.status{font:9px "IBM Plex Mono",monospace;letter-spacing:.09em;text-transform:uppercase;padding:6px 8px;border:1px solid var(--rule);color:var(--taupe)}
+.status.done{color:var(--sage);border-color:rgba(92,107,79,.35)}
+.status.live{color:var(--terra);border-color:rgba(177,79,42,.35)}
+.credential .type{font:9px "IBM Plex Mono",monospace;color:var(--taupe);letter-spacing:.1em;text-transform:uppercase;margin-top:auto;margin-bottom:10px}
+.credential h3{font:500 27px/1.1 "Source Serif 4",serif;letter-spacing:-.025em;margin:0 0 10px}
+.credential p{font-size:13px;color:var(--soft);margin:0;max-width:600px}
+.meta{display:flex;gap:14px;margin-top:20px;font:10px "IBM Plex Mono",monospace;color:var(--taupe);text-transform:uppercase}
+.meta span+span{border-left:1px solid var(--rule);padding-left:14px}
+.card-link{display:inline-block;margin-top:22px;font:10px "IBM Plex Mono",monospace;color:var(--terra);text-decoration:none}
+.card-link:hover{text-decoration:underline}
+.orbit{position:absolute;width:210px;height:210px;border:1px solid rgba(177,79,42,.13);border-radius:50%;right:-90px;top:-90px;transition:transform .6s ease}
+.credential:hover .orbit{transform:scale(1.12) rotate(20deg)}
+.orbit:after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:var(--terra);left:17px;top:35px}
+
+/* JOURNEY */
+.journey{background:var(--bg2);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.path{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:45px}
+.path:before{content:"";position:absolute;left:6%;right:6%;top:30px;border-top:1px dashed #C9BEAA}
+.step{position:relative;padding-right:30px}
+.dot{position:relative;z-index:2;width:61px;height:61px;border-radius:50%;border:1px solid var(--rule);background:var(--bg2);display:grid;place-items:center;font:11px "IBM Plex Mono",monospace;color:var(--terra);margin-bottom:24px}
+.step h3{font:500 22px/1.15 "Source Serif 4",serif;margin:0 0 8px}
+.step p{font-size:12px;color:var(--soft);max-width:240px;margin:0}
+
+/* NOTE */
+.note{border-left:3px solid var(--terra);padding:4px 0 4px 22px;max-width:860px;color:var(--soft)}
+.note strong{color:var(--ink);font-weight:600}
+
+/* FOOTER */
+footer{border-top:1px solid var(--rule);padding:30px 0 60px;color:var(--taupe);font:10px "IBM Plex Mono",monospace;display:flex;justify-content:space-between}
+
+/* RESPONSIVE */
+@media(max-width:1050px){
+  .wrap{padding:0 24px}.nav{gap:16px}nav ul{gap:12px}
+  .credential-grid{grid-template-columns:repeat(2,1fr)}
+  .credential.featured{grid-column:span 2}
+}
+@media(max-width:760px){
+  .wrap{padding:0 18px}
+  nav .nav{align-items:flex-start;gap:12px;flex-wrap:wrap;padding:14px 0}
+  nav ul{gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  nav a{font-size:10px}
+  .hero,.hero-content{min-height:680px}
+  .hero-copy{padding:55px 0 80px}.hero-lede{font-size:16px}
+  .hero-meta{flex-wrap:wrap}.metric{padding-top:14px;margin-bottom:10px}
+  .section{padding:65px 0}.section-head{grid-template-columns:1fr;gap:18px}
+  .credential-grid{grid-template-columns:1fr}.credential.featured{grid-column:span 1}
+  .credential{min-height:310px}.path{grid-template-columns:1fr 1fr;gap:35px}
+  .path:before{display:none}
+  footer{flex-direction:column;gap:10px}
+}
+@media(max-width:520px){
+  nav ul li:nth-child(4),nav ul li:nth-child(5){display:none}
+  .hero h1{font-size:58px}.hero-note{right:18px}
+  .path{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  body.js-reveal .section,body.js-reveal .credential,body.js-reveal .step,body.js-reveal .note{opacity:1!important;transform:none!important}
+}
 </style>
+<style id="portfolio-master-nav">
+/* =========================================================
+   PORTFOLIO MASTER NAV — identical across every page
+   ========================================================= */
+nav#siteNav{
+  position:sticky!important;
+  top:0!important;
+  left:0!important;
+  right:0!important;
+  z-index:1000!important;
+  min-height:72px!important;
+  height:72px!important;
+  margin:0!important;
+  background:rgba(250,246,238,.96)!important;
+  backdrop-filter:blur(18px)!important;
+  -webkit-backdrop-filter:blur(18px)!important;
+  border-bottom:1px solid #DCD3C1!important;
+  box-shadow:none!important;
+}
+nav#siteNav.scrolled{
+  background:rgba(250,246,238,.98)!important;
+  box-shadow:0 8px 30px rgba(50,40,25,.06)!important;
+}
+nav#siteNav .portfolio-nav-wrap{
+  width:min(1680px,calc(100% - 48px))!important;
+  height:72px!important;
+  min-height:72px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:24px!important;
+}
+nav#siteNav .portfolio-brand{
+  display:inline-flex!important;
+  align-items:baseline!important;
+  flex:0 0 auto!important;
+  font:600 15px/1 "IBM Plex Mono",monospace!important;
+  letter-spacing:.03em!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  color:#2b2925!important;
+  border:0!important;
+}
+nav#siteNav .portfolio-brand .accent{color:#B14F2A!important}
+nav#siteNav .portfolio-brand small{
+  font:400 9px/1 "IBM Plex Mono",monospace!important;
+  color:#857C6E!important;
+  letter-spacing:0!important;
+  margin-left:8px!important;
+}
+nav#siteNav ul{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:18px!important;
+  list-style:none!important;
+  padding:0!important;
+  margin:0!important;
+}
+nav#siteNav ul li{margin:0!important;padding:0!important;list-style:none!important}
+nav#siteNav ul li a{
+  display:inline-block!important;
+  font:400 10px/1.2 "IBM Plex Mono",monospace!important;
+  letter-spacing:0!important;
+  text-decoration:none!important;
+  white-space:nowrap!important;
+  color:#58524A!important;
+  border-bottom:1px solid transparent!important;
+  padding:0!important;
+  transition:color .18s ease,border-color .18s ease!important;
+}
+nav#siteNav ul li a:hover,
+nav#siteNav ul li a.active{
+  color:#B14F2A!important;
+  border-bottom-color:#B14F2A!important;
+}
+nav#siteNav ul li a.nav-github{
+  padding:7px 10px!important;
+  border:1px solid #DCD3C1!important;
+  border-bottom-color:#DCD3C1!important;
+}
+nav#siteNav ul li a.nav-github:hover,
+nav#siteNav ul li a.nav-github.active{
+  border-color:#B14F2A!important;
+  color:#B14F2A!important;
+}
+@media(max-width:1180px){
+  nav#siteNav .portfolio-nav-wrap{width:calc(100% - 36px)!important}
+  nav#siteNav ul{gap:13px!important}
+}
+@media(max-width:900px){
+  nav#siteNav{height:auto!important;min-height:72px!important}
+  nav#siteNav .portfolio-nav-wrap{
+    min-height:72px!important;
+    height:auto!important;
+    padding:13px 0!important;
+    align-items:flex-start!important;
+  }
+  nav#siteNav ul{
+    gap:9px 12px!important;
+    flex-wrap:wrap!important;
+  }
+  nav#siteNav ul li a{font-size:9px!important}
+}
+@media(max-width:600px){
+  nav#siteNav .portfolio-nav-wrap{
+    width:calc(100% - 28px)!important;
+    gap:12px!important;
+  }
+  nav#siteNav .portfolio-brand{font-size:13px!important}
+  nav#siteNav .portfolio-brand small{font-size:8px!important}
+  nav#siteNav ul{max-width:245px!important;gap:8px 10px!important}
+  nav#siteNav ul li a{font-size:8px!important}
+}
+</style>
+
+<style id="google-skills-badges-section">
+/* Google Cloud badge gallery — visual treatment based on the supplied reference */
+.google-badges{background:#F7F3EA;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.google-badges .badge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 34px;margin-top:42px}
+.google-badges .badge-card{display:block;min-width:0;text-align:center;text-decoration:none;color:var(--ink)}
+.google-badges .badge-art{aspect-ratio:1.1/1;width:100%;background:#fff;border:1px solid #C8CDD1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:9.5% 8% 7%;box-shadow:0 1px 2px rgba(20,30,40,.04);transition:transform .22s ease,box-shadow .22s ease}
+.google-badges .badge-card:hover .badge-art{transform:translateY(-4px);box-shadow:0 12px 28px rgba(30,40,50,.10)}
+.google-badges .google-cloud-wordmark{display:flex;align-items:center;justify-content:center;gap:0;font:500 clamp(17px,1.65vw,28px)/1 Arial,sans-serif;letter-spacing:-1.2px;white-space:nowrap;margin:1.5% 0 0}
+.google-badges .google-cloud-wordmark .g1{color:#4285F4}.google-badges .google-cloud-wordmark .g2{color:#EA4335}.google-badges .google-cloud-wordmark .g3{color:#FBBC05}.google-badges .google-cloud-wordmark .g4{color:#4285F4}.google-badges .google-cloud-wordmark .g5{color:#34A853}.google-badges .google-cloud-wordmark .g6{color:#EA4335}
+.google-badges .google-cloud-wordmark .cloud{color:#666B70;margin-left:5px;letter-spacing:-1.3px}
+.google-badges .badge-art-title{width:100%;max-width:330px;margin:auto 0;font:400 clamp(17px,1.65vw,27px)/1.35 Arial,sans-serif;letter-spacing:-.65px;color:#686D73;text-align:center}
+.google-badges .badge-divider{display:flex;align-items:center;justify-content:center;gap:13px;margin:0 0 17px;width:100%}
+.google-badges .badge-divider:before,.google-badges .badge-divider:after{content:"";width:28px;height:1px;background:#C7CDD1}
+.google-badges .badge-check{width:34px;height:34px;border-radius:50%;background:#4285F4;color:#fff;display:grid;place-items:center;font:700 23px/1 Arial,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.google-badges .badge-completion{font:500 clamp(10px,.9vw,15px)/1.2 Arial,sans-serif;letter-spacing:.16em;color:#747A80}
+.google-badges .badge-caption{padding:18px 4px 0}
+.google-badges .badge-caption h3{font:600 clamp(16px,1.35vw,22px)/1.45 Inter,sans-serif;margin:0 auto 3px;max-width:480px;color:#292929}
+.google-badges .badge-earned{font:400 clamp(13px,1.1vw,17px)/1.5 Inter,sans-serif;color:#373737;margin:0}
+.google-badges .badge-id{font:10px "IBM Plex Mono",monospace;color:var(--taupe);margin-top:7px;letter-spacing:.02em}
+.google-badges .badge-card:focus-visible{outline:3px solid #4285F4;outline-offset:5px}
+@media(max-width:900px){.google-badges .badge-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 26px}.google-badges .badge-art-title{font-size:clamp(17px,2.3vw,25px)}}
+@media(max-width:560px){.google-badges .badge-grid{grid-template-columns:1fr;gap:32px}.google-badges .badge-art{aspect-ratio:1.1/1;padding:8% 7% 6%}.google-badges .google-cloud-wordmark{font-size:25px}.google-badges .badge-art-title{font-size:24px}.google-badges .badge-completion{font-size:13px}}
+</style>
+
+<style id="google-badges-layout-refinement">
+/* Google Skills badge gallery — sized to echo the supplied reference screenshot */
+.google-badges .wrap{max-width:1840px;padding-left:clamp(24px,3.4vw,66px);padding-right:clamp(24px,3.4vw,66px)}
+.google-badges .badge-grid{grid-template-columns:repeat(3,minmax(0,392px));justify-content:space-between;column-gap:clamp(22px,4vw,90px);row-gap:54px;align-items:start}
+.google-badges .badge-card{width:100%;max-width:392px;margin:0 auto}
+.google-badges .badge-art{width:100%;aspect-ratio:1.1/1;min-height:0;padding:9.5% 8% 7%;border:1px solid #bfc5ca;border-radius:10px}
+.google-badges .google-cloud-wordmark{font-size:clamp(22px,1.65vw,28px);margin-top:1.5%}
+.google-badges .badge-art-title{max-width:330px;font-size:clamp(19px,1.5vw,27px);line-height:1.34;padding:0 4px}
+.google-badges .badge-divider{margin-bottom:15px}
+.google-badges .badge-check{width:34px;height:34px;font-size:23px}
+.google-badges .badge-completion{font-size:clamp(11px,.85vw,14px);letter-spacing:.15em}
+.google-badges .badge-caption{min-height:112px;padding:18px 2px 0}
+.google-badges .badge-caption h3{font-size:clamp(16px,1.18vw,20px);line-height:1.42;max-width:392px}
+.google-badges .badge-earned{font-size:clamp(13px,.98vw,16px)}
+.google-badges .badge-id{font-size:10px}
+@media(max-width:1050px){.google-badges .badge-grid{grid-template-columns:repeat(2,minmax(0,392px));justify-content:center;column-gap:clamp(24px,5vw,64px);row-gap:42px}}
+@media(max-width:620px){.google-badges .wrap{padding-left:22px;padding-right:22px}.google-badges .badge-grid{grid-template-columns:minmax(0,392px);gap:34px}.google-badges .badge-art{aspect-ratio:1.1/1}.google-badges .google-cloud-wordmark{font-size:26px}.google-badges .badge-art-title{font-size:24px}.google-badges .badge-caption{min-height:0;padding-top:14px}}
+</style>
+
+<style id="google-badges-compact-cleanup">
+.google-badges .wrap{max-width:1320px;padding-left:clamp(22px,4vw,56px);padding-right:clamp(22px,4vw,56px)}
+.google-badges .badge-grid{grid-template-columns:repeat(3,minmax(0,280px));justify-content:space-between;column-gap:clamp(20px,4vw,58px);row-gap:38px;margin-top:32px}
+.google-badges .badge-card{max-width:280px}
+.google-badges .badge-art{aspect-ratio:1.1/1;padding:8% 7% 6%;border-radius:9px}
+.google-badges .google-cloud-wordmark{font-size:clamp(19px,1.5vw,24px);margin-top:1%}
+.google-badges .badge-art-title{max-width:230px;font-size:clamp(15px,1.25vw,20px);line-height:1.3;padding:0 3px}
+.google-badges .badge-divider{gap:10px;margin-bottom:12px}
+.google-badges .badge-divider:before,.google-badges .badge-divider:after{width:23px}
+.google-badges .badge-check{width:29px;height:29px;font-size:20px}
+.google-badges .badge-completion{font-size:clamp(9px,.75vw,12px);letter-spacing:.14em}
+.google-badges .badge-caption{min-height:0;padding:12px 2px 0}
+.google-badges .badge-caption h3{font-size:clamp(14px,1.05vw,17px);line-height:1.35;max-width:280px;margin:0 auto;color:#292929}
+@media(max-width:900px){.google-badges .badge-grid{grid-template-columns:repeat(2,minmax(0,280px));justify-content:center;gap:34px 30px}}
+@media(max-width:620px){.google-badges .wrap{padding-left:20px;padding-right:20px}.google-badges .badge-grid{grid-template-columns:minmax(0,280px);gap:30px}.google-badges .badge-art-title{font-size:20px}.google-badges .google-cloud-wordmark{font-size:24px}.google-badges .badge-caption h3{font-size:16px}}
+</style>
+
+
+<style id="google-skills-live-badge-embeds">
+.google-badges .google-live-badge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;align-items:start;margin-top:38px}
+.google-badges .google-live-badge{min-width:0;background:#fff;border:1px solid #d9d9d4;border-radius:12px;overflow:hidden;box-shadow:0 4px 18px rgba(20,25,30,.045)}
+.google-badges .google-live-badge iframe{display:block;width:100%;height:430px;border:0;background:#fff}
+.google-badges .badge-direct-link{display:block;padding:11px 14px;text-align:center;border-top:1px solid #e7e7e2;color:var(--ink);font:500 11px/1.4 'IBM Plex Mono',monospace;text-decoration:none;letter-spacing:.04em}
+.google-badges .badge-direct-link:hover{color:#4285f4;background:#f7f9fc}
+@media(max-width:1050px){.google-badges .google-live-badge-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.google-badges .google-live-badge iframe{height:420px}}
+@media(max-width:620px){.google-badges .google-live-badge-grid{grid-template-columns:1fr;gap:20px}.google-badges .google-live-badge iframe{height:410px}}
+</style>
+
 </head>
 <body>
+
+<nav id="siteNav">
+  <div class="portfolio-nav-wrap">
+    <a class="portfolio-brand" href="index.html">
+      RAHUL<span class="accent"> // AI</span><small>RESEARCH</small>
+    </a>
+    <ul>
+      <li><a href="projects.html" data-nav="projects">projects</a></li>
+      <li><a href="about.html" data-nav="about">about</a></li>
+      <li><a href="research.html" data-nav="research">research</a></li>
+      <li><a href="education.html" data-nav="education">education</a></li>
+      <li><a href="certifications.html" data-nav="certifications">certifications</a></li>
+      <li><a href="gallery.html" data-nav="gallery">gallery</a></li>
+      <li><a href="resources.html" data-nav="resources">resources</a></li>
+      <li><a class="nav-github" href="https://github.com/rahulkiran2222" target="_blank" rel="noopener noreferrer">github ↗</a></li>
+      <li><a href="contact.html" data-nav="contact">contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <canvas id="certCanvas" aria-hidden="true"></canvas>
+  <div class="hero-grid"></div>
+  <div class="wrap hero-content">
+    <div class="hero-copy">
+      <div class="eyebrow">05 / Certifications & Learning</div>
+      <h1>Learning that<br>keeps <em>moving.</em></h1>
+      <p class="hero-lede">A living record of university courses, practitioner education, AI research training and technical learning — organized by what the learning adds to the work.</p>
+      <div class="hero-meta">
+        <div class="metric"><strong>01</strong><span>Stanford completed</span></div>
+        <div class="metric"><strong>02</strong><span>Columbia courses</span></div>
+        <div class="metric"><strong>02</strong><span>Current pathways</span></div>
+        <div class="metric"><strong>06</strong><span>Featured records</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-note">MOVE THE CURSOR · THE LEARNING FIELD RESPONDS</div>
+</section>
+
+<div class="filterbar">
+  <div class="wrap filter-inner">
+    <div class="filters" role="group" aria-label="Credential filters">
+      <button class="filter active" data-filter="all">all</button>
+      <button class="filter" data-filter="done">completed</button>
+      <button class="filter" data-filter="live">ongoing</button>
+      <button class="filter" data-filter="university">university</button>
+      <button class="filter" data-filter="ai">ai / technical</button>
+    </div>
+    <div class="count" id="count">06 records</div>
+  </div>
+</div>
+
 <main>
-  <div class="eyebrow">Credential workspace · 01 / Google Skills</div>
-  <h1>Badge link preview</h1>
-  <p class="intro">Paste or replace each public Google Skills badge link below. Select <b>Load preview</b> to try displaying the live badge page in its frame. The original six credential links are prefilled in the order you supplied.</p>
-  <div class="notice"><b>Important:</b> Google Skills may prevent its pages from being displayed inside another website. If a preview stays blank or shows an error, use <b>Open badge page</b> to view it directly in a new tab. The link remains available either way. This preview tool does not guess badge names or dates.</div>
-  <section class="grid" id="badgeGrid" aria-label="Six Google Skills badge link slots"></section>
-  <p class="footer">Once the six live pages are visible or their exact titles are confirmed, use those details to build the final portfolio badge gallery. This helper page is for checking links; it does not change your published Certifications page.</p>
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="kicker">01 · Featured learning</div>
+        <h2>Credentials with a<br>research throughline.</h2>
+      </div>
+      <p>Not every learning record is a formal certification. This page keeps certificates, courses and ongoing programs distinct instead of turning the portfolio into a badge wall.</p>
+    </div>
+
+    <div class="credential-grid" id="credentialGrid">
+
+      <article class="credential featured" data-tags="all done university ai">
+        <div class="orbit"></div>
+        <div class="card-top">
+          <div class="logo" aria-label="Stanford University">
+            <svg viewBox="0 0 210 60" role="img">
+              <text x="0" y="43" font-family="Georgia,serif" font-size="38" font-weight="600">STANFORD</text>
+            </svg>
+          </div>
+          <span class="status done">completed · spring 2026</span>
+        </div>
+        <div class="type">Practitioner program</div>
+        <h3>Ethics and Tech Public Policy Practitioner Program</h3>
+        <p>Technology &amp; Public Policy · Algorithmic Fairness · Scenario Planning · Generative AI · Inclusion &amp; Equity in Technology.</p>
+        <div class="meta"><span>Stanford University</span><span>Spring 2026</span></div>
+        <a class="card-link" href="https://ethicsinsociety.stanford.edu/tech-ethics/career-pathways-professional-development/ethics-technology-and-public-policy-for-practitioners" target="_blank" rel="noopener noreferrer">official program ↗</a>
+      </article>
+
+      <article class="credential" data-tags="all live ai">
+        <div class="orbit"></div>
+        <div class="card-top">
+          <div class="logo" aria-label="Google DeepMind">
+            <svg viewBox="0 0 250 70" role="img">
+              <text x="0" y="31" font-family="Arial,sans-serif" font-size="21" font-weight="600">Google</text>
+              <text x="0" y="57" font-family="Arial,sans-serif" font-size="21" font-weight="600">DeepMind</text>
+            </svg>
+          </div>
+          <span class="status live">ongoing</span>
+        </div>
+        <div class="type">AI research foundations</div>
+        <h3>TRI AI Cohort 10</h3>
+        <p>AI Research Foundations with Google DeepMind, with structured study, hands-on work and capstone-oriented learning.</p>
+        <div class="meta"><span>TRI AI</span><span>2026</span></div>
+        <a class="card-link" href="https://tri-ai.org/programmes/tri-ai-saturdays/cohorts/10/" target="_blank" rel="noopener noreferrer">cohort record ↗</a>
+      </article>
+
+      <article class="credential" data-tags="all live ai">
+        <div class="orbit"></div>
+        <div class="card-top">
+          <div class="logo" aria-label="Google Cloud">
+            <svg viewBox="0 0 250 70" role="img">
+              <text x="0" y="45" font-family="Arial,sans-serif" font-size="32" font-weight="600">Google Cloud</text>
+            </svg>
+          </div>
+          <span class="status live">ongoing</span>
+        </div>
+        <div class="type">Cloud &amp; AI learning</div>
+        <h3>Google Cloud Career Launchpad EMEA</h3>
+        <p>Continuing learning across generative AI, cloud literacy and applied Google Cloud pathways.</p>
+        <div class="meta"><span>Google Cloud</span><span>2026</span></div>
+        <a class="card-link" href="https://cloud.google.com/edu/faculty/career-launchpad" target="_blank" rel="noopener noreferrer">program overview ↗</a>
+      </article>
+
+      <article class="credential" data-tags="all done university ai">
+        <div class="orbit"></div>
+        <div class="card-top">
+          <div class="logo" aria-label="Columbia University">
+            <svg viewBox="0 0 120 80" role="img">
+              <circle cx="60" cy="30" r="18" fill="none" stroke="currentColor" stroke-width="3"/>
+              <path d="M48 31h24M60 19v23M52 43l8 10 8-10" fill="none" stroke="currentColor" stroke-width="3"/>
+              <text x="60" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="600">COLUMBIA</text>
+            </svg>
+          </div>
+          <span class="status done">completed · apr 2026</span>
+        </div>
+        <div class="type">University course</div>
+        <h3>Machine Learning I</h3>
+        <p>Supervised and unsupervised learning, mathematical foundations and coding-based applications.</p>
+        <div class="meta"><span>Columbia Engineering</span><span>Apr 2026</span></div>
+        <a class="card-link" href="https://plus.columbia.edu/content/machine-learning-i" target="_blank" rel="noopener noreferrer">course record ↗</a>
+      </article>
+
+      <article class="credential" data-tags="all done university ai">
+        <div class="orbit"></div>
+        <div class="card-top">
+          <div class="logo" aria-label="Columbia University">
+            <svg viewBox="0 0 120 80" role="img">
+              <circle cx="60" cy="30" r="18" fill="none" stroke="currentColor" stroke-width="3"/>
+              <path d="M48 31h24M60 19v23M52 43l8 10 8-10" fill="none" stroke="currentColor" stroke-width="3"/>
+              <text x="60" y="72" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="600">COLUMBIA</text>
+            </svg>
+          </div>
+          <span class="status done">completed · jan 2026</span>
+        </div>
+        <div class="type">University course</div>
+        <h3>Prompt Engineering &amp; Programming with OpenAI</h3>
+        <p>Prompt design, LLM limitations, OpenAI API programming and practical generative-AI workflows.</p>
+        <div class="meta"><span>Columbia Engineering</span><span>Jan 2026</span></div>
+        <a class="card-link" href="https://plus.columbia.edu/content/prompt-engineering-programming-openai" target="_blank" rel="noopener noreferrer">course record ↗</a>
+      </article>
+
+      <article class="credential" data-tags="all done university ai">
+        <div class="orbit"></div>
+        <div class="card-top">
+          <div class="logo" aria-label="UC Berkeley">
+            <svg viewBox="0 0 220 70" role="img">
+              <text x="0" y="42" font-family="Georgia,serif" font-size="30" font-weight="600">UC BERKELEY</text>
+            </svg>
+          </div>
+          <span class="status done">2025</span>
+        </div>
+        <div class="type">MOOC / AI</div>
+        <h3>Agentic AI</h3>
+        <p>Agent architectures, reasoning, planning, frameworks, infrastructure, applications and the risks of LLM agents.</p>
+        <div class="meta"><span>Berkeley RDI</span><span>2025</span></div>
+        <a class="card-link" href="https://rdi.berkeley.edu/agentic-ai/f25" target="_blank" rel="noopener noreferrer">course record ↗</a>
+      </article>
+
+      <article class="credential" data-tags="all done university ai">
+        <div class="orbit"></div>
+        <div class="card-top">
+          <div class="logo" aria-label="Hasso Plattner Institute">
+            <svg viewBox="0 0 210 80" role="img">
+              <path d="M18 15l28 0 14 14-14 14H18l14-14zM18 48h28l14 14-14 14H18l14-14z" fill="none" stroke="currentColor" stroke-width="3"/>
+              <text x="76" y="38" font-family="Arial,sans-serif" font-size="17" font-weight="600">HPI</text>
+              <text x="76" y="58" font-family="Arial,sans-serif" font-size="10">POTSDAM</text>
+            </svg>
+          </div>
+          <span class="status done">completed · apr 2022</span>
+        </div>
+        <div class="type">Sustainable computing</div>
+        <h3>Sustainable Software Engineering</h3>
+        <p>Resource-efficient development, power measurement, software and systems architecture, complexity, storage and caching.</p>
+        <div class="meta"><span>Hasso Plattner Institute</span><span>Apr 2022</span></div>
+        <a class="card-link" href="https://open.hpi.de/courses/sustainablesoftware2022/overview" target="_blank" rel="noopener noreferrer">course record ↗</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="section journey">
+  <div class="wrap">
+    <div class="kicker">02 · Learning trajectory</div>
+    <h2 style="font:500 clamp(40px,5vw,72px)/.98 'Source Serif 4',serif;letter-spacing:-.04em;margin:10px 0 0">From software foundations<br>to <em style="color:var(--terra)">responsible AI.</em></h2>
+
+    <div class="path">
+      <div class="step">
+        <div class="dot">01</div>
+        <h3>Technical foundations</h3>
+        <p>Machine learning, language models, programming and computational thinking.</p>
+      </div>
+      <div class="step">
+        <div class="dot">02</div>
+        <h3>Modern AI systems</h3>
+        <p>LLMs, prompt engineering, agents, cloud platforms and AI research practice.</p>
+      </div>
+      <div class="step">
+        <div class="dot">03</div>
+        <h3>Efficient systems</h3>
+        <p>Sustainable software and an explicit interest in the environmental footprint of computation.</p>
+      </div>
+      <div class="step">
+        <div class="dot">04</div>
+        <h3>Ethics &amp; policy</h3>
+        <p>Technology governance, algorithmic fairness, scenario planning and responsible innovation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section google-badges" id="google-skills-badges">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <div class="kicker">02A · Google Skills badges</div>
+        <h2>Google Skills<br>achievements.</h2>
+      </div>
+      <p>Live badge pages from the public Google Skills profile. Select a badge to open its original Google Skills page.</p>
+    </div>
+    <div class="google-live-badge-grid">
+      <div class="google-live-badge" data-badge="1">
+        <iframe src="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431194" title="Google Skills badge 1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
+        <a class="badge-direct-link" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431194" target="_blank" rel="noopener noreferrer">Open this badge directly ↗</a>
+      </div>
+      <div class="google-live-badge" data-badge="2">
+        <iframe src="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431373" title="Google Skills badge 2" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
+        <a class="badge-direct-link" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431373" target="_blank" rel="noopener noreferrer">Open this badge directly ↗</a>
+      </div>
+      <div class="google-live-badge" data-badge="3">
+        <iframe src="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24483252" title="Google Skills badge 3" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
+        <a class="badge-direct-link" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24483252" target="_blank" rel="noopener noreferrer">Open this badge directly ↗</a>
+      </div>
+      <div class="google-live-badge" data-badge="4">
+        <iframe src="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24530529" title="Google Skills badge 4" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
+        <a class="badge-direct-link" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24530529" target="_blank" rel="noopener noreferrer">Open this badge directly ↗</a>
+      </div>
+      <div class="google-live-badge" data-badge="5">
+        <iframe src="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24585414" title="Google Skills badge 5" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
+        <a class="badge-direct-link" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24585414" target="_blank" rel="noopener noreferrer">Open this badge directly ↗</a>
+      </div>
+      <div class="google-live-badge" data-badge="6">
+        <iframe src="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24592684" title="Google Skills badge 6" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
+        <a class="badge-direct-link" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24592684" target="_blank" rel="noopener noreferrer">Open this badge directly ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="kicker">03 · How to read this page</div>
+    <div class="note">
+      <strong>Learning is evidence, not decoration.</strong>
+      The portfolio distinguishes formal education from continuing learning and distinguishes completed records from ongoing programs. Where an institution offers a certificate or record of completion, the page links to the official course or program rather than implying a credential that is not explicitly documented.
+    </div>
+  </div>
+</section>
 </main>
+
+<footer class="wrap">
+  <span>RAHUL // AI · CERTIFICATIONS &amp; LEARNING · 2026</span>
+  <span>RESEARCH · OPEN KNOWLEDGE · CONTINUOUS LEARNING</span>
+</footer>
+
 <script>
-const initialLinks = [
- 'https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431194',
- 'https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431373',
- 'https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24483252',
- 'https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24530529',
- 'https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24585414',
- 'https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24592684'
-];
-const grid=document.getElementById('badgeGrid');
-function validGoogleSkillsUrl(value){try{const u=new URL(value);return u.protocol==='https:' && (u.hostname==='skills.google'||u.hostname.endsWith('.skills.google'));}catch{return false}}
-initialLinks.forEach((url,i)=>{
- const card=document.createElement('article');card.className='card';
- const head=document.createElement('div');head.className='slot-head';head.innerHTML=`<span>Badge slot 0${i+1}</span><span>Google Skills</span>`;
- const frame=document.createElement('div');frame.className='badge-frame';
- const iframe=document.createElement('iframe');iframe.title=`Google Skills badge ${i+1} preview`;iframe.loading='lazy';iframe.referrerPolicy='no-referrer';
- const empty=document.createElement('div');empty.className='empty';empty.innerHTML='<div class="wordmark"><b><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g1">g</span><span class="g4">l</span><span class="g2">e</span> Cloud</b></div><strong>Live badge preview will appear here if Google allows embedding</strong><div class="check">✓</div>';
- frame.append(iframe,empty);
- const input=document.createElement('input');input.type='url';input.value=url;input.setAttribute('aria-label',`Badge ${i+1} URL`);input.spellcheck=false;
- const actions=document.createElement('div');actions.className='actions';
- const load=document.createElement('button');load.className='primary';load.textContent='Load preview';
- const open=document.createElement('a');open.className='open';open.textContent='Open badge page ↗';open.target='_blank';open.rel='noopener noreferrer';
- const status=document.createElement('div');status.className='status';status.textContent='Ready — original link loaded into this slot.';
- function apply(){const value=input.value.trim();if(!validGoogleSkillsUrl(value)){status.textContent='Please enter a valid https://skills.google badge URL.';return}iframe.src=value;open.href=value;empty.style.display='none';status.textContent='Preview requested. If it does not appear, Google may block embedded viewing; open the page directly.';}
- load.addEventListener('click',apply);input.addEventListener('change',()=>{status.textContent='Link changed. Select Load preview to refresh this slot.'});
- open.href=url;actions.append(load,open);card.append(head,frame,input,actions,status);grid.append(card);
- apply();
-});
+(() => {
+  const canvas = document.getElementById('certCanvas');
+  const ctx = canvas.getContext('2d');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let w=0,h=0,dpr=1, mx=-9999,my=-9999,t0=performance.now();
+
+  const points = Array.from({length:48}, (_,i)=>({
+    a: Math.random()*Math.PI*2,
+    r: .16 + Math.random()*.42,
+    speed: (.00015 + Math.random()*.00025) * (i%2 ? 1 : -1),
+    phase: Math.random()*8,
+    size: 1 + Math.random()*2.2
+  }));
+
+  function resize(){
+    dpr=Math.min(devicePixelRatio||1,2);
+    w=canvas.clientWidth; h=canvas.clientHeight;
+    canvas.width=w*dpr; canvas.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function draw(now){
+    const t=now-t0;
+    ctx.clearRect(0,0,w,h);
+
+    // A restrained constellation / orbital field behind the typography.
+    const cx=w*.72, cy=h*.52, base=Math.min(w,h);
+    for(let ring=1; ring<=5; ring++){
+      ctx.beginPath();
+      ctx.ellipse(cx,cy,base*(.16+ring*.095),base*(.08+ring*.05),-.16,0,Math.PI*2);
+      ctx.strokeStyle=`rgba(177,79,42,${.035+ring*.006})`;
+      ctx.lineWidth=1;
+      ctx.stroke();
+    }
+
+    const pts=[];
+    for(const p of points){
+      const a=p.a+t*p.speed;
+      const rr=base*p.r;
+      const x=cx+Math.cos(a)*rr;
+      const y=cy+Math.sin(a)*rr*.48;
+      pts.push({x,y});
+    }
+
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+        const d=Math.hypot(dx,dy);
+        if(d<base*.13){
+          ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y);ctx.lineTo(pts[j].x,pts[j].y);
+          ctx.strokeStyle=`rgba(92,107,79,${(1-d/(base*.13))*.055})`;
+          ctx.stroke();
+        }
+      }
+    }
+
+    for(const p of pts){
+      const near=Math.hypot(p.x-mx,p.y-my);
+      const boost=near<150 ? (1-near/150)*4 : 0;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size+boost,0,Math.PI*2);
+      ctx.fillStyle='rgba(177,79,42,.22)';
+      ctx.fill();
+    }
+
+    // Cursor influence ring.
+    if(mx>-1000){
+      ctx.beginPath();ctx.arc(mx,my,62+Math.sin(t*.002)*5,0,Math.PI*2);
+      ctx.strokeStyle='rgba(177,79,42,.08)';ctx.stroke();
+    }
+    requestAnimationFrame(draw);
+  }
+  window.addEventListener('resize',resize);
+  window.addEventListener('pointermove',e=>{
+    const r=canvas.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;
+  });
+  resize();requestAnimationFrame(draw);
+})();
+
+(() => {
+  const buttons=[...document.querySelectorAll('.filter')];
+  const cards=[...document.querySelectorAll('.credential')];
+  const count=document.getElementById('count');
+
+  function apply(filter){
+    let n=0;
+    cards.forEach(card=>{
+      const tags=card.dataset.tags.split(' ');
+      const show=filter==='all'||tags.includes(filter);
+      card.classList.toggle('hidden',!show);
+      if(show)n++;
+    });
+    count.textContent=String(n).padStart(2,'0')+' records';
+  }
+  buttons.forEach(btn=>btn.addEventListener('click',()=>{
+    buttons.forEach(b=>b.classList.toggle('active',b===btn));
+    apply(btn.dataset.filter);
+  }));
+})();
+/* Shared editorial scroll reveals. */
+(() => {
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items=[...document.querySelectorAll('.section,.credential,.step,.note')];
+  if(!items.length)return;
+  if(reduce)return;
+  document.body.classList.add('js-reveal');
+  const show=el=>el.classList.add(el.matches('.section')?'section-visible':'card-visible');
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){show(entry.target);io.unobserve(entry.target);}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  items.forEach(el=>io.observe(el));
+})();
+
 </script>
+
+<script>
+(() => {
+  const nav = document.getElementById('siteNav');
+  if (!nav) return;
+
+  const file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const page = file.replace(/\.html?$/,'') || 'index';
+
+  nav.querySelectorAll('[data-nav]').forEach(link => {
+    const active = link.dataset.nav === page;
+    link.classList.toggle('active', active);
+    if (active) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+})();
+</script>
+
 </body>
 </html>
