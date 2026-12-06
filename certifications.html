@@ -328,20 +328,27 @@ nav#siteNav ul li a.nav-github.active{
 </style>
 
 <style id="google-skills-badges-section">
-/* ADDITION ONLY: Google Skills badge collection */
+/* Google Cloud badge gallery — visual treatment based on the supplied reference */
 .google-badges{background:#F7F3EA;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.google-badges .badge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:38px}
-.google-badges .badge-card{position:relative;min-height:220px;padding:24px;background:var(--bg);border:1px solid var(--rule);display:flex;flex-direction:column;transition:transform .25s ease,box-shadow .25s ease,background .25s ease;text-decoration:none;overflow:hidden}
-.google-badges .badge-card:hover{transform:translateY(-5px);background:#FBF8F1;box-shadow:0 16px 36px rgba(50,40,25,.08)}
-.google-badges .badge-mark{width:54px;height:54px;border:1px solid var(--rule);border-radius:50%;display:grid;place-items:center;font:600 25px Arial,sans-serif;color:#4285F4;background:#fff;position:relative;margin-bottom:22px}
-.google-badges .badge-mark:after{content:"";position:absolute;inset:5px;border:1px solid #E6E0D4;border-radius:50%}
-.google-badges .badge-kind{font:9px "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:7px}
-.google-badges .badge-card h3{font:500 23px/1.12 "Source Serif 4",serif;margin:0 0 10px}
-.google-badges .badge-id{font:9px "IBM Plex Mono",monospace;color:var(--taupe);margin-top:auto}
-.google-badges .badge-open{font:10px "IBM Plex Mono",monospace;color:var(--terra);margin-top:14px}
-.google-badges .badge-intro{max-width:700px;color:var(--soft);font-size:14px;margin:16px 0 0}
-@media(max-width:900px){.google-badges .badge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.google-badges .badge-grid{grid-template-columns:1fr}.google-badges .badge-card{min-height:190px}}
+.google-badges .badge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 34px;margin-top:42px}
+.google-badges .badge-card{display:block;min-width:0;text-align:center;text-decoration:none;color:var(--ink)}
+.google-badges .badge-art{aspect-ratio:1.1/1;width:100%;background:#fff;border:1px solid #C8CDD1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:9.5% 8% 7%;box-shadow:0 1px 2px rgba(20,30,40,.04);transition:transform .22s ease,box-shadow .22s ease}
+.google-badges .badge-card:hover .badge-art{transform:translateY(-4px);box-shadow:0 12px 28px rgba(30,40,50,.10)}
+.google-badges .google-cloud-wordmark{display:flex;align-items:center;justify-content:center;gap:0;font:500 clamp(17px,1.65vw,28px)/1 Arial,sans-serif;letter-spacing:-1.2px;white-space:nowrap;margin:1.5% 0 0}
+.google-badges .google-cloud-wordmark .g1{color:#4285F4}.google-badges .google-cloud-wordmark .g2{color:#EA4335}.google-badges .google-cloud-wordmark .g3{color:#FBBC05}.google-badges .google-cloud-wordmark .g4{color:#4285F4}.google-badges .google-cloud-wordmark .g5{color:#34A853}.google-badges .google-cloud-wordmark .g6{color:#EA4335}
+.google-badges .google-cloud-wordmark .cloud{color:#666B70;margin-left:5px;letter-spacing:-1.3px}
+.google-badges .badge-art-title{width:100%;max-width:330px;margin:auto 0;font:400 clamp(17px,1.65vw,27px)/1.35 Arial,sans-serif;letter-spacing:-.65px;color:#686D73;text-align:center}
+.google-badges .badge-divider{display:flex;align-items:center;justify-content:center;gap:13px;margin:0 0 17px;width:100%}
+.google-badges .badge-divider:before,.google-badges .badge-divider:after{content:"";width:28px;height:1px;background:#C7CDD1}
+.google-badges .badge-check{width:34px;height:34px;border-radius:50%;background:#4285F4;color:#fff;display:grid;place-items:center;font:700 23px/1 Arial,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.google-badges .badge-completion{font:500 clamp(10px,.9vw,15px)/1.2 Arial,sans-serif;letter-spacing:.16em;color:#747A80}
+.google-badges .badge-caption{padding:18px 4px 0}
+.google-badges .badge-caption h3{font:600 clamp(16px,1.35vw,22px)/1.45 Inter,sans-serif;margin:0 auto 3px;max-width:480px;color:#292929}
+.google-badges .badge-earned{font:400 clamp(13px,1.1vw,17px)/1.5 Inter,sans-serif;color:#373737;margin:0}
+.google-badges .badge-id{font:10px "IBM Plex Mono",monospace;color:var(--taupe);margin-top:7px;letter-spacing:.02em}
+.google-badges .badge-card:focus-visible{outline:3px solid #4285F4;outline-offset:5px}
+@media(max-width:900px){.google-badges .badge-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 26px}.google-badges .badge-art-title{font-size:clamp(17px,2.3vw,25px)}}
+@media(max-width:560px){.google-badges .badge-grid{grid-template-columns:1fr;gap:32px}.google-badges .badge-art{aspect-ratio:1.1/1;padding:8% 7% 6%}.google-badges .google-cloud-wordmark{font-size:25px}.google-badges .badge-art-title{font-size:24px}.google-badges .badge-completion{font-size:13px}}
 </style>
 
 </head>
@@ -579,50 +586,86 @@ nav#siteNav ul li a.nav-github.active{
         <div class="kicker">02A · Google Skills badges</div>
         <h2>Hands-on learning,<br>made visible.</h2>
       </div>
-      <p>Six Google Skills digital badges earned through practical learning. Each record links directly to its official Google Skills credential page.</p>
+      <p>Google Cloud learning achievements, presented in the visual format of the official completion badges. Select any badge to open its Google Skills credential page.</p>
     </div>
     <div class="badge-grid">
-      <a class="badge-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431194" target="_blank" rel="noopener noreferrer" aria-label="Open Google Skills badge 1, credential 24431194">
-        <div class="badge-mark" aria-hidden="true">G</div>
-        <div class="badge-kind">Google Skills · Skill badge</div>
-        <h3>Google Skills Badge 01</h3>
-        <div class="badge-id">CREDENTIAL ID / 24431194</div>
-        <div class="badge-open">VIEW VERIFIED BADGE ↗</div>
+      <a class="badge-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431194" target="_blank" rel="noopener noreferrer" aria-label="Open Google Cloud badge: Build a Certification Study Guide: PMLE, credential 24431194">
+        <div class="badge-art" aria-hidden="true">
+          <div class="google-cloud-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span><span class="cloud">Cloud</span></div>
+          <div class="badge-art-title">Build a Certification Study Guide: PMLE</div>
+          <div class="badge-divider"><span class="badge-check">✓</span></div>
+          <div class="badge-completion">COMPLETION BADGE</div>
+        </div>
+        <div class="badge-caption">
+          <h3>Build a Certification Study Guide: PMLE</h3>
+          <p class="badge-earned">Earned May 28, 2026 EDT</p>
+          <div class="badge-id">CREDENTIAL ID / 24431194</div>
+        </div>
       </a>
-      <a class="badge-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431373" target="_blank" rel="noopener noreferrer" aria-label="Open Google Skills badge 2, credential 24431373">
-        <div class="badge-mark" aria-hidden="true">G</div>
-        <div class="badge-kind">Google Skills · Skill badge</div>
-        <h3>Google Skills Badge 02</h3>
-        <div class="badge-id">CREDENTIAL ID / 24431373</div>
-        <div class="badge-open">VIEW VERIFIED BADGE ↗</div>
+      <a class="badge-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431373" target="_blank" rel="noopener noreferrer" aria-label="Open Google Cloud badge: Machine Learning Operations (MLOps) with Agent Platform: Model Evaluation, credential 24431373">
+        <div class="badge-art" aria-hidden="true">
+          <div class="google-cloud-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span><span class="cloud">Cloud</span></div>
+          <div class="badge-art-title">Machine Learning Operations (MLOps) with Agent Platform: Model Evaluation</div>
+          <div class="badge-divider"><span class="badge-check">✓</span></div>
+          <div class="badge-completion">COMPLETION BADGE</div>
+        </div>
+        <div class="badge-caption">
+          <h3>Machine Learning Operations (MLOps) with Agent Platform: Model Evaluation</h3>
+          <p class="badge-earned">Earned May 26, 2026 EDT</p>
+          <div class="badge-id">CREDENTIAL ID / 24431373</div>
+        </div>
       </a>
-      <a class="badge-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24483252" target="_blank" rel="noopener noreferrer" aria-label="Open Google Skills badge 3, credential 24483252">
-        <div class="badge-mark" aria-hidden="true">G</div>
-        <div class="badge-kind">Google Skills · Skill badge</div>
-        <h3>Google Skills Badge 03</h3>
-        <div class="badge-id">CREDENTIAL ID / 24483252</div>
-        <div class="badge-open">VIEW VERIFIED BADGE ↗</div>
+      <a class="badge-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24483252" target="_blank" rel="noopener noreferrer" aria-label="Open Google Cloud badge: Machine Learning Operations (MLOps) for Generative AI, credential 24483252">
+        <div class="badge-art" aria-hidden="true">
+          <div class="google-cloud-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span><span class="cloud">Cloud</span></div>
+          <div class="badge-art-title">Machine Learning Operations (MLOps) for Generative AI</div>
+          <div class="badge-divider"><span class="badge-check">✓</span></div>
+          <div class="badge-completion">COMPLETION BADGE</div>
+        </div>
+        <div class="badge-caption">
+          <h3>Machine Learning Operations (MLOps) for Generative AI</h3>
+          <p class="badge-earned">Earned May 26, 2026 EDT</p>
+          <div class="badge-id">CREDENTIAL ID / 24483252</div>
+        </div>
       </a>
-      <a class="badge-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24530529" target="_blank" rel="noopener noreferrer" aria-label="Open Google Skills badge 4, credential 24530529">
-        <div class="badge-mark" aria-hidden="true">G</div>
-        <div class="badge-kind">Google Skills · Skill badge</div>
-        <h3>Google Skills Badge 04</h3>
-        <div class="badge-id">CREDENTIAL ID / 24530529</div>
-        <div class="badge-open">VIEW VERIFIED BADGE ↗</div>
+      <a class="badge-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24530529" target="_blank" rel="noopener noreferrer" aria-label="Open Google Cloud badge: Google Cloud Skill Badge, credential 24530529">
+        <div class="badge-art" aria-hidden="true">
+          <div class="google-cloud-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span><span class="cloud">Cloud</span></div>
+          <div class="badge-art-title">Google Cloud Skill Badge</div>
+          <div class="badge-divider"><span class="badge-check">✓</span></div>
+          <div class="badge-completion">COMPLETION BADGE</div>
+        </div>
+        <div class="badge-caption">
+          <h3>Google Cloud Skill Badge</h3>
+          <p class="badge-earned">Google Skills credential</p>
+          <div class="badge-id">CREDENTIAL ID / 24530529</div>
+        </div>
       </a>
-      <a class="badge-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24585414" target="_blank" rel="noopener noreferrer" aria-label="Open Google Skills badge 5, credential 24585414">
-        <div class="badge-mark" aria-hidden="true">G</div>
-        <div class="badge-kind">Google Skills · Skill badge</div>
-        <h3>Google Skills Badge 05</h3>
-        <div class="badge-id">CREDENTIAL ID / 24585414</div>
-        <div class="badge-open">VIEW VERIFIED BADGE ↗</div>
+      <a class="badge-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24585414" target="_blank" rel="noopener noreferrer" aria-label="Open Google Cloud badge: Google Cloud Skill Badge, credential 24585414">
+        <div class="badge-art" aria-hidden="true">
+          <div class="google-cloud-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span><span class="cloud">Cloud</span></div>
+          <div class="badge-art-title">Google Cloud Skill Badge</div>
+          <div class="badge-divider"><span class="badge-check">✓</span></div>
+          <div class="badge-completion">COMPLETION BADGE</div>
+        </div>
+        <div class="badge-caption">
+          <h3>Google Cloud Skill Badge</h3>
+          <p class="badge-earned">Google Skills credential</p>
+          <div class="badge-id">CREDENTIAL ID / 24585414</div>
+        </div>
       </a>
-      <a class="badge-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24592684" target="_blank" rel="noopener noreferrer" aria-label="Open Google Skills badge 6, credential 24592684">
-        <div class="badge-mark" aria-hidden="true">G</div>
-        <div class="badge-kind">Google Skills · Skill badge</div>
-        <h3>Google Skills Badge 06</h3>
-        <div class="badge-id">CREDENTIAL ID / 24592684</div>
-        <div class="badge-open">VIEW VERIFIED BADGE ↗</div>
+      <a class="badge-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24592684" target="_blank" rel="noopener noreferrer" aria-label="Open Google Cloud badge: Google Cloud Skill Badge, credential 24592684">
+        <div class="badge-art" aria-hidden="true">
+          <div class="google-cloud-wordmark"><span class="g1">G</span><span class="g2">o</span><span class="g3">o</span><span class="g4">g</span><span class="g5">l</span><span class="g6">e</span><span class="cloud">Cloud</span></div>
+          <div class="badge-art-title">Google Cloud Skill Badge</div>
+          <div class="badge-divider"><span class="badge-check">✓</span></div>
+          <div class="badge-completion">COMPLETION BADGE</div>
+        </div>
+        <div class="badge-caption">
+          <h3>Google Cloud Skill Badge</h3>
+          <p class="badge-earned">Google Skills credential</p>
+          <div class="badge-id">CREDENTIAL ID / 24592684</div>
+        </div>
       </a>
     </div>
   </div>
