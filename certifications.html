@@ -397,7 +397,23 @@ nav#siteNav ul li a.nav-github.active{
 @media(max-width:1050px){.google-badges .google-live-badge-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.google-badges .google-live-badge iframe{height:420px}}
 @media(max-width:620px){.google-badges .google-live-badge-grid{grid-template-columns:1fr;gap:20px}.google-badges .google-live-badge iframe{height:410px}}
 </style>
-
+<style id="gsb-badges">
+.gsb{background:#F7F3EA;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.gsb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--rule);border:1px solid var(--rule)}
+.gsb-card{display:flex;flex-direction:column;background:var(--bg);padding:28px;text-decoration:none;color:var(--ink);transition:transform .28s ease,background .28s ease}
+.gsb-card:hover{transform:translateY(-5px);background:#FBF8F1}
+.gsb-img{aspect-ratio:1/1;max-width:200px;width:100%;margin:0 auto 22px;display:grid;place-items:center;background:#fff;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.gsb-img img{width:100%;height:100%;object-fit:contain;display:block}
+.gsb-img .gsb-fallback{display:none;font:500 11px "IBM Plex Mono",monospace;color:var(--taupe);letter-spacing:.08em;text-align:center;padding:12px}
+.gsb-img.noimg img{display:none}
+.gsb-img.noimg .gsb-fallback{display:block}
+.gsb-card .type{font:9px "IBM Plex Mono",monospace;color:var(--taupe);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.gsb-card h3{font:500 22px/1.2 "Source Serif 4",serif;letter-spacing:-.02em;margin:0 0 10px}
+.gsb-card p{font-size:13px;color:var(--soft);margin:0 0 18px}
+.gsb-card .card-link{margin-top:auto}
+@media(max-width:1050px){.gsb-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.gsb-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -626,44 +642,70 @@ nav#siteNav ul li a.nav-github.active{
 </section>
 
 
-<section class="section google-badges" id="google-skills-badges">
+<section class="section gsb" id="google-skills-badges">
   <div class="wrap">
     <div class="section-head">
       <div>
         <div class="kicker">02A · Google Skills badges</div>
         <h2>Google Skills<br>achievements.</h2>
       </div>
-      <p>Live badge pages from the public Google Skills profile. Select a badge to open its original Google Skills page.</p>
+      <p>Badges earned on Google Skills, from generative AI fundamentals to MLOps on Vertex AI. Each card links to the original badge page on the public profile.</p>
     </div>
-    <div class="google-live-badge-grid">
-      <div class="google-live-badge" data-badge="1">
-        <iframe src="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431194" title="Google Skills badge 1" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
-        <a class="badge-direct-link" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431194" target="_blank" rel="noopener noreferrer">Open this badge directly ↗</a>
-      </div>
-      <div class="google-live-badge" data-badge="2">
-        <iframe src="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431373" title="Google Skills badge 2" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
-        <a class="badge-direct-link" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431373" target="_blank" rel="noopener noreferrer">Open this badge directly ↗</a>
-      </div>
-      <div class="google-live-badge" data-badge="3">
-        <iframe src="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24483252" title="Google Skills badge 3" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
-        <a class="badge-direct-link" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24483252" target="_blank" rel="noopener noreferrer">Open this badge directly ↗</a>
-      </div>
-      <div class="google-live-badge" data-badge="4">
-        <iframe src="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24530529" title="Google Skills badge 4" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
-        <a class="badge-direct-link" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24530529" target="_blank" rel="noopener noreferrer">Open this badge directly ↗</a>
-      </div>
-      <div class="google-live-badge" data-badge="5">
-        <iframe src="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24585414" title="Google Skills badge 5" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
-        <a class="badge-direct-link" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24585414" target="_blank" rel="noopener noreferrer">Open this badge directly ↗</a>
-      </div>
-      <div class="google-live-badge" data-badge="6">
-        <iframe src="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24592684" title="Google Skills badge 6" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe>
-        <a class="badge-direct-link" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24592684" target="_blank" rel="noopener noreferrer">Open this badge directly ↗</a>
-      </div>
+
+    <div class="gsb-grid">
+
+      <a class="gsb-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24592684" target="_blank" rel="noopener noreferrer">
+        <div class="gsb-img"><img src="https://cdn.qwiklabs.com/k9QPlamtqAYqyBDn0hIOWr%2BBoJxznnibFblS%2Fsn%2Fgns%3D" alt="Introduction to Large Language Models badge" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="gsb-fallback">GOOGLE SKILLS<br>BADGE</span></div>
+        <div class="type">Generative AI</div>
+        <h3>Introduction to Large Language Models</h3>
+        <p>What LLMs are, where they are used, and how prompt tuning improves their performance.</p>
+        <span class="card-link">view badge ↗</span>
+      </a>
+
+      <a class="gsb-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24585414" target="_blank" rel="noopener noreferrer">
+        <div class="gsb-img"><img src="https://cdn.qwiklabs.com/KL76j4TVMguwIkrbJ%2FL3LOpCTYHAGjRiEv2dUHLbeFY%3D" alt="Introduction to Generative AI badge" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="gsb-fallback">GOOGLE SKILLS<br>BADGE</span></div>
+        <div class="type">Generative AI</div>
+        <h3>Introduction to Generative AI</h3>
+        <p>What generative AI is, how it differs from traditional machine learning, and Google's tools for building with it.</p>
+        <span class="card-link">view badge ↗</span>
+      </a>
+
+      <a class="gsb-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24530529" target="_blank" rel="noopener noreferrer">
+        <div class="gsb-img"><img src="https://cdn.qwiklabs.com/eyBanzGQrS4Cu6ehcSTcfpX0wMTAXCfBNwBHfJ%2FwNBc%3D" alt="MLOps: Getting Started badge" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="gsb-fallback">GOOGLE SKILLS<br>BADGE</span></div>
+        <div class="type">MLOps</div>
+        <h3>Machine Learning Operations (MLOps): Getting Started</h3>
+        <p>Tools and practices for deploying, evaluating, monitoring and operating production ML systems on Google Cloud.</p>
+        <span class="card-link">view badge ↗</span>
+      </a>
+
+      <a class="gsb-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431373" target="_blank" rel="noopener noreferrer">
+        <div class="gsb-img"><img src="https://cdn.qwiklabs.com/ZOb7So5SVvLtNYi62lecamlNxQN4rAZnKKM2plibgwA%3D" alt="MLOps with Vertex AI: Model Evaluation badge" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="gsb-fallback">GOOGLE SKILLS<br>BADGE</span></div>
+        <div class="type">MLOps · Evaluation</div>
+        <h3>MLOps with Vertex AI: Model Evaluation</h3>
+        <p>Evaluation metrics and methods for generative and predictive models, using Vertex AI.</p>
+        <span class="card-link">view badge ↗</span>
+      </a>
+
+      <a class="gsb-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24431194" target="_blank" rel="noopener noreferrer">
+        <div class="gsb-img"><img src="https://cdn.qwiklabs.com/BVV%2Fj%2F0h1ZRwMel0M0Ip3uZcNXd%2FzeWEqkZLZ2umN3E%3D" alt="MLOps for Generative AI badge" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="gsb-fallback">GOOGLE SKILLS<br>BADGE</span></div>
+        <div class="type">MLOps · Generative AI</div>
+        <h3>Machine Learning Operations (MLOps) for Generative AI</h3>
+        <p>The challenges of deploying and managing generative AI models, and how Vertex AI supports MLOps teams.</p>
+        <span class="card-link">view badge ↗</span>
+      </a>
+
+      <a class="gsb-card" href="https://www.skills.google/public_profiles/120e10f6-47bc-40de-ac41-c92bf73d525a/badges/24483252" target="_blank" rel="noopener noreferrer">
+        <div class="gsb-img"><img src="https://cdn.qwiklabs.com/CprFvK279AEQxMaqfP8fZeVk8L2qN0l8ejDSKsRIv9k%3D" alt="Build a Certification Study Guide: PMLE badge" loading="lazy" onerror="this.parentNode.classList.add('noimg')"><span class="gsb-fallback">GOOGLE SKILLS<br>BADGE</span></div>
+        <div class="type">Certification prep</div>
+        <h3>Build a Certification Study Guide: PMLE</h3>
+        <p>Using NotebookLM to build a personalized study guide for the Professional Machine Learning Engineer exam.</p>
+        <span class="card-link">view badge ↗</span>
+      </a>
+
     </div>
   </div>
 </section>
-
+  
 <section class="section">
   <div class="wrap">
     <div class="kicker">03 · How to read this page</div>
