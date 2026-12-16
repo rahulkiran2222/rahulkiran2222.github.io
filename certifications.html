@@ -1157,7 +1157,7 @@ nav#siteNav ul li a.nav-github.active{
     entries.forEach(entry=>{
       if(entry.isIntersecting){show(entry.target);io.unobserve(entry.target);}
     });
-  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  },{threshold:.0,rootMargin:'0px 0px -8% 0px'});
   items.forEach(el=>io.observe(el));
 })();
 
